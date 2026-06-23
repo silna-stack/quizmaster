@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-900 text-white min-h-screen">
+
+<div class="max-w-4xl mx-auto p-8">
+
+    <h1 class="text-4xl font-bold mb-8">
+        Quiz Challenge 🚀
+    </h1>
+
+    <form method="POST">
+
+        {% for q in questions %}
+
+        <div class="bg-slate-800 p-6 rounded-xl mb-6">
+
+            <h2 class="text-xl font-bold mb-4">
+                {{ loop.index }}. {{ q[2] }}
+            </h2>
+
+            <div class="space-y-3">
+
+                <label class="block">
+                    <input type="radio"
+                           name="q{{ q[0] }}"
+                           value="{{ q[3] }}">
+                    {{ q[3] }}
+                </label>
+
+                <label class="block">
+                    <input type="radio"
+                           name="q{{ q[0] }}"
+                           value="{{ q[4] }}">
+                    {{ q[4] }}
+                </label>
+
+                <label class="block">
+                    <input type="radio"
+                           name="q{{ q[0] }}"
+                           value="{{ q[5] }}">
+                    {{ q[5] }}
+                </label>
+
+                <label class="block">
+                    <input type="radio"
+                           name="q{{ q[0] }}"
+                           value="{{ q[6] }}">
+                    {{ q[6] }}
+                </label>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <button
+            type="submit"
+            class="bg-indigo-600 hover:bg-indigo-700 px-8 py-3 rounded-xl">
+            Submit Quiz
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-900 text-white min-h-screen">
+
+<div class="max-w-3xl mx-auto p-8">
+
+    <h1 class="text-4xl font-bold mb-8">
+        🏆 Leaderboard
+    </h1>
+
+    <div class="bg-slate-800 rounded-xl p-6">
+
+        {% for user in leaders %}
+<div class="flex justify-between py-4 border-b border-slate-700">
+
+    <div>
+        <h3 class="font-bold">{{ user[0] }}</h3>
+        <p class="text-gray-400 text-sm">
+            {{ user[2] }} quizzes taken
+        </p>
+    </div>
+
+    <div class="font-bold text-yellow-400">
+        {{ user[1] }} pts
+    </div>
+
+</div>
+{% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
